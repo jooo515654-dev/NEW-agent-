@@ -1,0 +1,720 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #f0f2f5;
+    --bg-secondary: #ffffff;
+    --bg-sidebar: #f8f9fa;
+    --text-primary: #1a1a2e;
+    --text-secondary: #4b5563;
+    --text-muted: #6c757d;
+    --border: #e5e7eb;
+    --hover: #f3f4f6;
+    --message-user: #e8edf5;
+    --message-bot: #ffffff;
+    --input-bg: #ffffff;
+    --accent: #3b82f6;
+    --accent-light: #60a5fa;
+    --accent-dark: #2563eb;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    z-index: -2;
+}
+
+body::after {
+    content: "نسخة تجريبية - Demo Version";
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ========== زر السهم ========== */
+.sidebar-toggle {
+    position: fixed;
+    right: 280px;
+    top: 20px;
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    box-shadow: var(--shadow-md);
+}
+
+.sidebar.collapsed ~ .sidebar-toggle,
+body.has-collapsed .sidebar-toggle {
+    right: 10px;
+    transform: rotate(180deg);
+}
+
+/* ========== القائمة الجانبية ========== */
+.sidebar {
+    background: var(--bg-sidebar);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease, transform 0.3s ease;
+    z-index: 150;
+    position: relative;
+    width: 280px;
+    overflow-x: hidden;
+}
+
+.sidebar.collapsed {
+    width: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden;
+    border-left: none;
+}
+
+.sidebar-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.new-chat-btn {
+    width: 100%;
+    background: var(--accent);
+    border: none;
+    padding: 12px;
+    border-radius: 14px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.new-chat-btn:hover {
+    background: var(--accent-dark);
+}
+
+.conversations-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.conversation-item {
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    transition: all 0.2s;
+}
+
+.conversation-item i {
+    font-size: 1rem;
+    min-width: 20px;
+    color: var(--text-muted);
+}
+
+.conversation-item:hover {
+    background: var(--hover);
+}
+
+.conversation-item.active {
+    background: var(--accent);
+    color: white;
+}
+
+.conversation-item.active i {
+    color: white;
+}
+
+.conversation-item span {
+    flex: 1;
+    font-size: 0.85rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    opacity: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.conversation-item:hover .delete-btn {
+    opacity: 1;
+}
+
+.sidebar-settings {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.settings-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+}
+
+.settings-item:hover {
+    background: var(--hover);
+}
+
+.settings-item i {
+    width: 20px;
+    font-size: 1rem;
+    color: var(--accent);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+    cursor: not-allowed !important;
+    opacity: 0.8;
+}
+
+.user-badge {
+    font-size: 0.6rem;
+    color: var(--accent);
+    margin-top: 2px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar i {
+    font-size: 1.2rem;
+    color: white;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+/* ========== المحتوى الرئيسي ========== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-primary);
+}
+
+.chat-header {
+    padding: 8px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-secondary);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.chat-header h2 {
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.model-version {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* ========== منطقة المحادثات - إصلاح نهائي ========== */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 0;
+}
+
+.chat-messages.bg-gradient {
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%) !important;
+}
+
+/* ========== الرسائل ========== */
+.message {
+    display: flex;
+    gap: 8px;
+    max-width: 85%;
+    animation: fadeIn 0.3s ease;
+}
+
+.user-message {
+    align-self: flex-end;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.bot-message {
+    align-self: flex-start;
+    flex-direction: row;
+}
+
+/* الفقاعة */
+.bubble {
+    padding: 10px 16px;
+    border-radius: 18px;
+    line-height: 1.5;
+    word-break: break-word;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-sm);
+    max-width: 100%;
+}
+
+/* رسالة المستخدم */
+.user-message .bubble {
+    background: var(--message-user);
+    color: #1a1a2e;
+    border-bottom-right-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+/* رسالة البوت - مع إصلاح اختفاء أول حرف */
+.bot-message .bubble {
+    background: var(--message-bot);
+    color: #1a1a2e;
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+    /* الحل النهائي - مسافة داخلية من اليمين */
+    padding-right: 20px !important;
+    padding-left: 16px !important;
+    position: relative;
+    overflow: visible !important;
+}
+
+/* إضافة مسافة افتراضية قبل النص */
+.bot-message .bubble::before {
+    content: " ";
+    display: inline-block;
+    width: 4px;
+    height: 1px;
+    visibility: visible;
+}
+
+/* ضمان ظهور أول حرف */
+.bot-message .bubble *:first-child {
+    display: inline-block;
+    margin-right: 0;
+}
+
+/* إزالة أي هامش أو حشو يقطع الحرف */
+.bot-message .bubble br:first-child {
+    display: none;
+}
+
+/* مؤشر الكتابة */
+.typing-indicator {
+    display: flex;
+    gap: 6px;
+    padding: 8px 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite;
+}
+
+#typingIndicator .bubble {
+    padding: 12px 20px;
+    min-width: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-8px); }
+}
+
+/* ========== منطقة الإدخال ========== */
+.input-area {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.input-wrapper input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.action-btn {
+    background: var(--accent);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* مودال الخلفية */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+}
+
+.bg-options {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.bg-option {
+    flex: 1;
+    background: var(--hover);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bg-option:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.bg-option i {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.bg-url-input {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.bg-url-input input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+}
+
+.bg-url-input button {
+    background: var(--accent);
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.modal-buttons button {
+    width: 100%;
+    padding: 10px;
+    background: var(--hover);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.welcome-message {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+}
+
+.welcome-message i {
+    font-size: 4rem;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+/* ========== الشاشات المختلفة ========== */
+@media (min-width: 769px) {
+    .sidebar-toggle {
+        right: 280px;
+        top: 20px;
+    }
+    
+    .sidebar.collapsed ~ .sidebar-toggle,
+    body.has-collapsed .sidebar-toggle {
+        right: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-toggle {
+        position: fixed;
+        right: auto;
+        left: 15px;
+        top: 15px;
+        width: 38px;
+        height: 38px;
+        z-index: 10000;
+        font-size: 16px;
+    }
+    
+    .sidebar:not(.collapsed) ~ .sidebar-toggle {
+        left: 295px;
+        right: auto;
+    }
+    
+    .sidebar.collapsed ~ .sidebar-toggle,
+    body.has-collapsed .sidebar-toggle {
+        left: 15px;
+        transform: rotate(180deg);
+    }
+    
+    .sidebar {
+        position: fixed;
+        right: auto;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 280px !important;
+        transition: transform 0.3s ease;
+        transform: translateX(0);
+    }
+    
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+        width: 0 !important;
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .sidebar.collapsed .sidebar-content {
+        display: none;
+    }
+    
+    .message {
+        max-width: 95%;
+    }
+    
+    body::after {
+        font-size: 0.9rem;
+        white-space: normal;
+        text-align: center;
+        width: 100%;
+        bottom: 10px;
+    }
+    
+    .chat-header {
+        padding: 6px 15px;
+    }
+    
+    .bubble {
+        font-size: 0.85rem;
+        padding: 8px 14px;
+    }
+    
+    .input-area {
+        padding: 10px 15px;
+    }
+    
+    .input-wrapper input {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+    }
+    
+    .action-btn {
+        width: 38px;
+        height: 38px;
+    }
+    
+    /* إصلاح إضافي للموبايل */
+    .bot-message .bubble {
+        padding-right: 18px !important;
+        padding-left: 14px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+        left: 10px;
+        top: 10px;
+    }
+    
+    .sidebar:not(.collapsed) ~ .sidebar-toggle {
+        left: 270px;
+    }
+    
+    .chat-messages {
+        padding: 12px;
+    }
+    
+    .bubble {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .bot-message .bubble {
+        padding-right: 16px !important;
+        padding-left: 12px !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .sidebar {
+        width: 320px;
+    }
+    
+    .sidebar-toggle {
+        right: 320px;
+    }
+    
+    .sidebar.collapsed ~ .sidebar-toggle {
+        right: 15px;
+    }
+    
+    .message {
+        max-width: 75%;
+    }
+    
+    .bubble {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+}

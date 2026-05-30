@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>BBM 1.4.2 </title>
+    <link rel="icon" type="image/png" href="BBN.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- ========== القائمة الجانبية ========== -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-content">
+                <div class="sidebar-header">
+                    <button class="new-chat-btn" id="newChatBtn">
+                        <i class="fas fa-plus"></i>
+                        <span>محادثة جديدة</span>
+                    </button>
+                </div>
+                
+                <div class="conversations-list" id="conversationsList">
+                    <!-- سيتم إضافة المحادثات ديناميكياً عبر JavaScript -->
+                </div>
+                
+                <div class="sidebar-settings">
+                    <div class="settings-item" id="backgroundSettingsBtn">
+                        <i class="fas fa-image"></i>
+                        <span>خلفية المحادثة</span>
+                    </div>
+                    <div class="settings-item" id="resetLayoutBtn">
+                        <i class="fas fa-undo-alt"></i>
+                        <span>استعادة المظهر</span>
+                    </div>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="user-info" id="userInfoBtn">
+                        <div class="user-avatar"><i class="fas fa-user"></i></div>
+                        <div class="user-details">
+                            <div class="user-name" id="userName">زائر</div>
+                            <div class="user-badge">🔒 تجريبي</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== زر السهم - مستقل خارج القائمة ========== -->
+        <button class="sidebar-toggle" id="sidebarToggleBtn" title="إخفاء/إظهار القائمة">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- ========== المحتوى الرئيسي ========== -->
+        <div class="main-content">
+            <div class="chat-header">
+                <h2 id="chatTitle">BBM <span class="model-version">1.4.2</span></h2>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <i class="fas fa-robot"></i>
+                    <h3>مرحباً بك في BBM 1.4.2</h3>
+                    <p>اسألني أي شيء وسأجيبك , النسخه التجريبيه الاولى</p>
+                </div>
+            </div>
+            
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="لنتحدث سويًا...">
+                    <button class="action-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== مودال خلفية المحادثة ========== -->
+    <div class="modal" id="backgroundModal">
+        <div class="modal-content">
+            <h3><i class="fas fa-image"></i> خلفية المحادثة</h3>
+            <div class="bg-options">
+                <div class="bg-option" data-bg="default">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>إزالة الخلفية</span>
+                </div>
+                <div class="bg-option" data-bg="gradient">
+                    <i class="fas fa-palette"></i>
+                    <span>تدرج لوني</span>
+                </div>
+                <div class="bg-option" data-bg="url">
+                    <i class="fas fa-link"></i>
+                    <span>رابط صورة</span>
+                </div>
+            </div>
+            <div class="bg-url-input" id="bgUrlInput" style="display: none;">
+                <input type="text" id="bgImageUrl" placeholder="أدخل رابط الصورة ...">
+                <button id="applyBgUrl">تطبيق</button>
+            </div>
+            <div class="modal-buttons">
+                <button id="closeBgModal">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

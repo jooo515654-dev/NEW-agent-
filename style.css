@@ -305,7 +305,7 @@ body.has-collapsed .sidebar-toggle {
     font-size: 1.1rem;
 }
 
-/* ========== منطقة المحادثات - إصلاح نهائي ========== */
+/* ========== منطقة المحادثات ========== */
 .chat-messages {
     flex: 1;
     overflow-y: auto;
@@ -313,14 +313,32 @@ body.has-collapsed .sidebar-toggle {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: local !important;
     min-height: 0;
 }
 
+/* خلفيات */
 .chat-messages.bg-gradient {
     background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%) !important;
+}
+
+.chat-messages.bg-mountain {
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cGF0aCBmaWxsPSIjMjJiYzQ0IiBkPSJNMCAwaDQwMHYzMDBIMHoiLz48cGF0aCBmaWxsPSIjM2U5MjJkIiBkPSJNMCAyNTBsMTAwLTUwIDUwIDUwIDUwLTEwMCA1MCA1MCA1MC01MCA1MCA1MCA1MC01MFYyNTBIMHoiLz48Y2lyY2xlIGZpbGw9IiNmZmQ3MDAiIGN4PSIzMDAiIGN5PSI1MCIgcj0iMzAiLz48L3N2Zz4=') !important;
+}
+
+.chat-messages.bg-ocean {
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cGF0aCBmaWxsPSIjMjI5NmZmIiBkPSJNMCAwaDQwMHYzMDBIMHoiLz48cGF0aCBmaWxsPSIjMTQ2NmRkIiBkPSJNMCAyMDBoNDAwdjEwMEgweiIvPjxjaXJjbGUgZmlsbD0iI2ZmZjUwMCIgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIi8+PC9zdmc+') !important;
+}
+
+.chat-messages.bg-forest {
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48cGF0aCBmaWxsPSIjMjI4YjIyIiBkPSJNMCAwaDQwMHYzMDBIMHoiLz48cGF0aCBmaWxsPSIjMTU2NTE1IiBkPSJNMzAgMjUwbDQwLTYwIDMwIDUwIDUwLTgwdjkwSDMweiIvPjxwYXRoIGZpbGw9IiMxNTY1MTUiIGQ9Ik0yMDAgMjUwbDQwLTUwIDMwIDQwIDUwLTYwdjIwMGgtMTQweiIvPjwvc3ZnPg==') !important;
+}
+
+.chat-messages.bg-sunset {
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgMzAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmY1MTJiOyIgLz48c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmN2U1MjsiIC8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmY5ZTQwOyIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBmaWxsPSIjZmZkYzYwIiBjeD0iMjAwIiBjeT0iMTUwIiByPSI1MCIvPjwvc3ZnPg==') !important;
 }
 
 /* ========== الرسائل ========== */
@@ -342,7 +360,6 @@ body.has-collapsed .sidebar-toggle {
     flex-direction: row;
 }
 
-/* الفقاعة */
 .bubble {
     padding: 10px 16px;
     border-radius: 18px;
@@ -353,7 +370,6 @@ body.has-collapsed .sidebar-toggle {
     max-width: 100%;
 }
 
-/* رسالة المستخدم */
 .user-message .bubble {
     background: var(--message-user);
     color: #1a1a2e;
@@ -361,40 +377,15 @@ body.has-collapsed .sidebar-toggle {
     border: 1px solid var(--border);
 }
 
-/* رسالة البوت - مع إصلاح اختفاء أول حرف */
 .bot-message .bubble {
     background: var(--message-bot);
     color: #1a1a2e;
     border: 1px solid var(--border);
     border-bottom-left-radius: 4px;
-    /* الحل النهائي - مسافة داخلية من اليمين */
     padding-right: 20px !important;
     padding-left: 16px !important;
-    position: relative;
-    overflow: visible !important;
 }
 
-/* إضافة مسافة افتراضية قبل النص */
-.bot-message .bubble::before {
-    content: " ";
-    display: inline-block;
-    width: 4px;
-    height: 1px;
-    visibility: visible;
-}
-
-/* ضمان ظهور أول حرف */
-.bot-message .bubble *:first-child {
-    display: inline-block;
-    margin-right: 0;
-}
-
-/* إزالة أي هامش أو حشو يقطع الحرف */
-.bot-message .bubble br:first-child {
-    display: none;
-}
-
-/* مؤشر الكتابة */
 .typing-indicator {
     display: flex;
     gap: 6px;
@@ -428,41 +419,57 @@ body.has-collapsed .sidebar-toggle {
     30% { transform: translateY(-8px); }
 }
 
-/* ========== منطقة الإدخال ========== */
+/* ========== صندوق الكتابة - بدون خلفية ومرتفع عن القاع ========== */
 .input-area {
-    padding: 12px 20px;
-    border-top: 1px solid var(--border);
-    background: var(--bg-secondary);
-    flex-shrink: 0;
+    background: transparent !important;
+    border-top: none !important;
+    position: relative;
+    margin-top: auto;
+    margin-bottom: 25px;
+    padding: 0 20px !important;
+    z-index: 10;
 }
 
 .input-wrapper {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    border-radius: 60px;
+    border: 1px solid rgba(226, 232, 240, 0.5);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    padding: 4px;
     display: flex;
-    gap: 10px;
     align-items: center;
+    gap: 8px;
+}
+
+.input-wrapper:focus-within {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--accent);
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.15);
 }
 
 .input-wrapper input {
     flex: 1;
-    background: var(--input-bg);
-    border: 1px solid var(--border);
-    padding: 10px 18px;
-    border-radius: 30px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding: 12px 20px;
     font-family: 'Cairo', sans-serif;
-    font-size: 0.9rem;
-    outline: none;
+    font-size: 0.95rem;
+    color: var(--text-primary);
 }
 
-.input-wrapper input:focus {
-    outline: none;
-    border-color: var(--accent);
+.input-wrapper input::placeholder {
+    color: var(--text-muted);
 }
 
 .action-btn {
     background: var(--accent);
     border: none;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     cursor: pointer;
     color: white;
@@ -470,9 +477,18 @@ body.has-collapsed .sidebar-toggle {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    margin: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
-/* مودال الخلفية */
+.action-btn:hover {
+    transform: scale(1.05);
+    background: var(--accent-dark);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* ========== مودال الخلفية ========== */
 .modal {
     display: none;
     position: fixed;
@@ -492,6 +508,8 @@ body.has-collapsed .sidebar-toggle {
     padding: 25px;
     width: 90%;
     max-width: 400px;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 .bg-options {
@@ -503,6 +521,7 @@ body.has-collapsed .sidebar-toggle {
 
 .bg-option {
     flex: 1;
+    min-width: 80px;
     background: var(--hover);
     padding: 15px;
     border-radius: 12px;
@@ -522,10 +541,31 @@ body.has-collapsed .sidebar-toggle {
     margin-bottom: 8px;
 }
 
+.bg-option[data-bg="mountain"] {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+}
+
+.bg-option[data-bg="ocean"] {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.bg-option[data-bg="forest"] {
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+    color: white;
+}
+
+.bg-option[data-bg="sunset"] {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    color: white;
+}
+
 .bg-url-input {
     display: flex;
     gap: 10px;
     margin: 15px 0;
+    flex-wrap: wrap;
 }
 
 .bg-url-input input {
@@ -534,6 +574,7 @@ body.has-collapsed .sidebar-toggle {
     border: 1px solid var(--border);
     border-radius: 10px;
     font-family: 'Cairo', sans-serif;
+    min-width: 150px;
 }
 
 .bg-url-input button {
@@ -572,10 +613,17 @@ body.has-collapsed .sidebar-toggle {
         right: 280px;
         top: 20px;
     }
-    
     .sidebar.collapsed ~ .sidebar-toggle,
     body.has-collapsed .sidebar-toggle {
         right: 10px;
+    }
+    .input-area {
+        margin-bottom: 40px;
+        padding: 0 30px !important;
+    }
+    .input-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
     }
 }
 
@@ -590,18 +638,15 @@ body.has-collapsed .sidebar-toggle {
         z-index: 10000;
         font-size: 16px;
     }
-    
     .sidebar:not(.collapsed) ~ .sidebar-toggle {
         left: 295px;
         right: auto;
     }
-    
     .sidebar.collapsed ~ .sidebar-toggle,
     body.has-collapsed .sidebar-toggle {
         left: 15px;
         transform: rotate(180deg);
     }
-    
     .sidebar {
         position: fixed;
         right: auto;
@@ -612,24 +657,19 @@ body.has-collapsed .sidebar-toggle {
         transition: transform 0.3s ease;
         transform: translateX(0);
     }
-    
     .sidebar.collapsed {
         transform: translateX(-100%);
         width: 0 !important;
     }
-    
     .sidebar.open {
         transform: translateX(0);
     }
-    
     .sidebar.collapsed .sidebar-content {
         display: none;
     }
-    
     .message {
         max-width: 95%;
     }
-    
     body::after {
         font-size: 0.9rem;
         white-space: normal;
@@ -637,34 +677,34 @@ body.has-collapsed .sidebar-toggle {
         width: 100%;
         bottom: 10px;
     }
-    
     .chat-header {
         padding: 6px 15px;
     }
-    
     .bubble {
         font-size: 0.85rem;
         padding: 8px 14px;
     }
-    
-    .input-area {
-        padding: 10px 15px;
+    .bot-message .bubble {
+        padding-right: 18px !important;
+        padding-left: 14px !important;
     }
-    
+    .input-area {
+        margin-bottom: 20px;
+        padding: 0 15px !important;
+    }
+    .input-wrapper {
+        background: rgba(255, 255, 255, 0.85);
+    }
     .input-wrapper input {
-        padding: 8px 14px;
+        padding: 10px 16px;
         font-size: 0.85rem;
     }
-    
     .action-btn {
         width: 38px;
         height: 38px;
     }
-    
-    /* إصلاح إضافي للموبايل */
-    .bot-message .bubble {
-        padding-right: 18px !important;
-        padding-left: 14px !important;
+    .chat-messages {
+        padding: 12px;
     }
 }
 
@@ -676,23 +716,38 @@ body.has-collapsed .sidebar-toggle {
         left: 10px;
         top: 10px;
     }
-    
     .sidebar:not(.collapsed) ~ .sidebar-toggle {
         left: 270px;
     }
-    
     .chat-messages {
-        padding: 12px;
+        padding: 10px;
+        gap: 8px;
     }
-    
     .bubble {
-        padding: 8px 12px;
-        font-size: 0.85rem;
+        padding: 6px 10px;
+        font-size: 0.8rem;
     }
-    
     .bot-message .bubble {
-        padding-right: 16px !important;
-        padding-left: 12px !important;
+        padding-right: 14px !important;
+        padding-left: 10px !important;
+    }
+    .input-area {
+        margin-bottom: 15px;
+        padding: 0 12px !important;
+    }
+    .input-wrapper input {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+    .action-btn {
+        width: 34px;
+        height: 34px;
+    }
+    .welcome-message {
+        padding: 20px;
+    }
+    .welcome-message i {
+        font-size: 2.5rem;
     }
 }
 
@@ -700,21 +755,99 @@ body.has-collapsed .sidebar-toggle {
     .sidebar {
         width: 320px;
     }
-    
     .sidebar-toggle {
         right: 320px;
     }
-    
     .sidebar.collapsed ~ .sidebar-toggle {
         right: 15px;
     }
-    
     .message {
         max-width: 75%;
     }
-    
     .bubble {
         font-size: 1rem;
         padding: 12px 20px;
     }
+    .input-area {
+        margin-bottom: 50px;
+        padding: 0 40px !important;
+    }
+    .input-wrapper {
+        max-width: 900px;
+    }
+    .input-wrapper input {
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+    .action-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+}
+
+/* دعم الوضع الآمن للهواتف */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .input-area {
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    }
+    body::after {
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+}
+
+/* الوضع الأفقي على الموبايل */
+@media (max-width: 768px) and (orientation: landscape) {
+    .chat-messages {
+        padding: 8px;
+        gap: 8px;
+    }
+    .bubble {
+        font-size: 0.8rem;
+        padding: 6px 10px;
+    }
+    .input-area {
+        margin-bottom: 12px;
+        padding: 0 12px !important;
+    }
+    .chat-header {
+        padding: 4px 12px;
+    }
+}
+
+/* الوضع المظلم */
+body.dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-sidebar: #0f172a;
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --hover: #334155;
+    --message-user: #1e293b;
+    --message-bot: #1e293b;
+    --input-bg: #1e293b;
+}
+
+body.dark .input-wrapper {
+    background: rgba(30, 41, 59, 0.75);
+    border-color: rgba(51, 65, 85, 0.5);
+}
+
+body.dark .input-wrapper:focus-within {
+    background: rgba(30, 41, 59, 0.9);
+}
+
+body.dark .input-wrapper input {
+    color: #f1f5f9;
+}
+
+body.dark .input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark .user-message .bubble,
+body.dark .bot-message .bubble {
+    border-color: #334155;
 }
